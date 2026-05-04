@@ -1,9 +1,18 @@
-// const API_BASE_URL = "http://localhost:4000";
-const API_BASE_URL = "https://nexum-backend-erp.vercel.app";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://nexum-backend-erp.vercel.app";
+
+function normalizeToken(token) {
+  if (typeof token !== "string") return undefined;
+  const trimmed = token.trim();
+  if (!trimmed) return undefined;
+  if (trimmed === "null" || trimmed === "undefined") return undefined;
+  return trimmed;
+}
 
 async function request(path, { token, method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
-  if (token) headers.Authorization = `Bearer ${token}`;
+  const safeToken = normalizeToken(token);
+  if (safeToken) headers.Authorization = `Bearer ${safeToken}`;
 
   const res = await fetch(`${API_BASE_URL}${path}`, {
     method,
