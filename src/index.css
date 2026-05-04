@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* Brand color extracted from src/assets/nexumlogo.svg */
+  --color-brand: 216 216 40;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(248 250 252);
+}
