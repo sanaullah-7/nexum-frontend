@@ -5,8 +5,8 @@ const STATIC_EMAIL = "nexum@gmail.com";
 const STATIC_PASSWORD = "@Anees20";
 
 export default function LoginPage({ onLoggedIn }) {
-  const [email, setEmail] = useState("nexum@gmail.com");
-  const [password, setPassword] = useState("@Anees20");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +24,10 @@ export default function LoginPage({ onLoggedIn }) {
       const normalizedEmail = email.trim().toLowerCase();
       const normalizedStaticEmail = STATIC_EMAIL.trim().toLowerCase();
 
-      if (normalizedEmail !== normalizedStaticEmail || password !== STATIC_PASSWORD) {
+      if (
+        normalizedEmail !== normalizedStaticEmail ||
+        password !== STATIC_PASSWORD
+      ) {
         setError("Invalid email or password");
         return;
       }
@@ -74,7 +77,8 @@ export default function LoginPage({ onLoggedIn }) {
                 </h2>
 
                 <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
-                  ERPNexum helps you keep client, project, and payment information organized in one place.
+                  ERPNexum helps you keep client, project, and payment
+                  information organized in one place.
                 </p>
 
                 <div className="mt-6 grid max-w-sm grid-cols-1 gap-2 text-xs text-slate-300 sm:text-sm">
@@ -87,7 +91,9 @@ export default function LoginPage({ onLoggedIn }) {
                 </div>
               </div>
 
-              <div className="hidden text-xs text-slate-400 lg:block">Use your admin credentials to sign in.</div>
+              <div className="hidden text-xs text-slate-400 lg:block">
+                Use your admin credentials to sign in.
+              </div>
             </div>
           </div>
 
@@ -99,9 +105,12 @@ export default function LoginPage({ onLoggedIn }) {
 
             <div className="flex flex-col items-center text-center">
               <img src={logoUrl} alt="Nexum" className="h-11 w-auto" />
-              <h1 className="mt-6 text-3xl font-semibold tracking-tight">Welcome back</h1>
+              <h1 className="mt-6 text-3xl font-semibold tracking-tight">
+                Welcome back
+              </h1>
               <p className="mt-2 text-sm text-slate-600">
-                Sign in to continue to <span className="font-medium text-slate-800">ERPNexum</span>
+                Sign in to continue to{" "}
+                <span className="font-medium text-slate-800">ERPNexum</span>
               </p>
             </div>
 
@@ -140,7 +149,9 @@ export default function LoginPage({ onLoggedIn }) {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-brand/20"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
